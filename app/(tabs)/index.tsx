@@ -38,7 +38,7 @@ export default function HomeScreen() {
     setPopup({ visible: true, message, type });
     setTimeout(() => {
       setPopup((prev) => ({ ...prev, visible: false }));
-    }, 2500); // Automatically hides after 2.5 seconds
+    }, 2000); // Automatically hides after 2 seconds
   }
 
   // ✅ READ
@@ -123,15 +123,17 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       
-      {/* ✅ NOTIFICATION TOAST POP-UP (Renders at top of the screen) */}
+      {/* ✅ CENTERED POP-UP NOTIFICATION */}
       {popup.visible && (
-        <View style={[styles.popupToast, popup.type === 'danger' ? styles.popupDanger : styles.popupSuccess]}>
-          <MaterialIcons 
-            name={popup.type === 'danger' ? 'delete-forever' : 'check-circle'} 
-            size={20} 
-            color="#fff" 
-          />
-          <Text style={styles.popupText}>{popup.message}</Text>
+        <View style={styles.popupOverlay} pointerEvents="none">
+          <View style={[styles.popupCenterBox, popup.type === 'danger' ? styles.popupDanger : styles.popupSuccess]}>
+            <MaterialIcons 
+              name={popup.type === 'danger' ? 'delete-forever' : 'check-circle'} 
+              size={32} 
+              color="#fff" 
+            />
+            <Text style={styles.popupText}>{popup.message}</Text>
+          </View>
         </View>
       )}
 
@@ -181,7 +183,7 @@ export default function HomeScreen() {
         </View>
       ))}
 
-      {/* ✅ EDIT MODAL */}
+      {/* EDIT MODAL */}
       <Modal visible={editVisible} transparent animationType="slide" onRequestClose={() => setEditVisible(false)}>
         <Pressable style={styles.backdrop} onPress={() => setEditVisible(false)}>
           <Pressable style={styles.modalCard} onPress={() => {}}>
@@ -209,7 +211,7 @@ export default function HomeScreen() {
         </Pressable>
       </Modal>
 
-      {/* ✅ CUSTOM DELETE CONFIRMATION POP-UP MODAL */}
+      {/* CUSTOM DELETE CONFIRMATION POP-UP MODAL */}
       <Modal visible={deleteModalVisible} transparent animationType="fade" onRequestClose={() => setDeleteModalVisible(false)}>
         <Pressable style={styles.backdrop} onPress={() => setDeleteModalVisible(false)}>
           <Pressable style={styles.modalCard} onPress={() => {}}>
@@ -272,16 +274,30 @@ const styles = StyleSheet.create({
   },
   saveText: { color: '#fff', fontWeight: 'bold', paddingVertical: 10 },
 
-  // ✅ CUSTOM IN-APP TOAST POPUP STYLES
-  popupToast: {
-    position: 'absolute', top: 50, left: 20, right: 20,
-    flexDirection: 'row', alignItems: 'center', gap: 10,
-    paddingVertical: 14, paddingHorizontal: 16, borderRadius: 10,
-    zIndex: 999, elevation: 5,
-    shadowColor: '#000', shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25, shadowRadius: 3.84,
+  // ✅ NEW STYLES FOR THE CENTERED POP-UP
+  popupOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 999,
+  },
+  popupCenterBox: {
+    backgroundColor: '#fff',
+    paddingVertical: 20,
+    paddingHorizontal: 30,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    minWidth: 180,
+    // Shadows
+    elevation: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4.65,
   },
   popupSuccess: { backgroundColor: '#2ECC71' },
   popupDanger: { backgroundColor: '#E74C3C' },
-  popupText: { color: '#fff', fontWeight: 'bold', fontSize: 14 }, 
+  popupText: { color: '#fff', fontWeight: 'bold', fontSize: 16, textAlign: 'center' }, 
 });
